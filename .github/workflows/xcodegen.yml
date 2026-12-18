@@ -1,0 +1,38 @@
+name: XcodeGen
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  generate-and-build:
+    runs-on: macos-latest
+    steps:
+      - name: Lấy mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cài XcodeGen
+        run: brew install xcodegen
+
+      - name: Tạo project Xcode từ project.yml
+        run: |
+          xcodegen --version
+          xcodegen generate --spec project.yml
+
+      - name: Build thử trên iOS Simulator (không ký)
+        run: |
+          xcodebuild -list -project XcodeGenDemo.xcodeproj
+          xcodebuild \
+            -project XcodeGenDemo.xcodeproj \
+            -scheme XcodeGenDemo \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Tải lên file .xcodeproj đã tạo
+        uses: actions/upload-artifact@v4
+        with:
+          name: XcodeGenDemo-xcodeproj
+          path: XcodeGenDemo.xcodeproj
