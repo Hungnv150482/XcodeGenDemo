@@ -1,0 +1,6 @@
+# Project Xcode được XcodeGen tạo ra, không cần lưu trong repo
+*.xcodeproj
+DerivedData/
+build/
+.DS_Store
+xcuserdata/
