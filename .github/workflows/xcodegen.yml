@@ -7,7 +7,7 @@ on:
 
 jobs:
   generate-and-build:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - name: Lấy mã nguồn
         uses: actions/checkout@v4
